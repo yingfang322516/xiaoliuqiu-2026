@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 小琉球三天兩夜聖誕旅遊手冊</title>
+    <title>🐢 2026 小琉球聖誕小旅行｜陽光・海龜・大冒險</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -12,6 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Leaflet.js 地圖套件 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -79,6 +82,42 @@
         .animate-fade-in {
             animation: fadeIn 0.25s ease-out forwards;
         }
+        /* Leaflet 地圖與 Popup 樣式優化 */
+        #map {
+            height: 420px;
+            width: 100%;
+            z-index: 10;
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            padding: 2px;
+        }
+        .leaflet-popup-content {
+            margin: 12px 14px;
+            font-family: "Noto Sans TC", "Inter", sans-serif;
+        }
+        .custom-div-icon {
+            background: transparent;
+            border: none;
+        }
+        .map-pin {
+            width: 30px;
+            height: 30px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+            border: 2.5px solid #ffffff;
+        }
+        .map-pin-inner {
+            transform: rotate(45deg);
+            color: #ffffff;
+            font-size: 13px;
+            line-height: 1;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -105,10 +144,10 @@
             </div>
 
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-                🐢 小琉球三天兩夜旅遊手冊
+                🐢 2026 小琉球聖誕小旅行｜陽光・海龜・大冒險
             </h1>
             <p class="text-ocean-50 text-sm mt-1 font-medium">
-                2026/12/25（五）～ 12/27（日）｜嶼景民宿（三人房）
+                12/25–12/27｜六人行隨身攻略
             </p>
 
             <!-- 關鍵集合資訊卡片 -->
@@ -135,6 +174,9 @@
             <div class="flex items-center overflow-x-auto no-scrollbar gap-1 sm:gap-2 py-2" id="navTabs">
                 <button data-tab="itinerary" class="tab-btn active flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
                     <i data-lucide="calendar-days" class="w-4 h-4"></i> 行程表
+                </button>
+                <button data-tab="map" class="tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+                    <i data-lucide="map" class="w-4 h-4"></i> 島上地圖
                 </button>
                 <button data-tab="expenses" class="tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
                     <i data-lucide="wallet" class="w-4 h-4"></i> 費用明細
@@ -179,112 +221,102 @@
             </div>
         </section>
 
-        <!-- 分頁 2：費用明細 -->
-        <section id="tab-expenses" class="tab-panel hidden animate-fade-in space-y-5">
+        <!-- 分頁 2：島上地圖 -->
+        <section id="tab-map" class="tab-panel hidden animate-fade-in space-y-4">
+            <!-- 地圖分類篩選膠囊 -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="font-bold text-slate-800 text-base flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-ocean-600"></i>
+                        小琉球景點與美食地圖
+                    </h2>
+                    <button onclick="resetMapView()" class="text-xs font-semibold text-ocean-700 bg-ocean-50 hover:bg-ocean-100 px-3 py-1.5 rounded-xl transition flex items-center gap-1">
+                        <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i> 回到全島
+                    </button>
+                </div>
+                <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1" id="mapFilterPills">
+                    <button onclick="filterMap('all')" data-filter="all" class="map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-slate-800 text-white shadow-sm">
+                        全部 (18)
+                    </button>
+                    <button onclick="filterMap('stay')" data-filter="stay" class="map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
+                        🏠 住宿與碼頭
+                    </button>
+                    <button onclick="filterMap('spot')" data-filter="spot" class="map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-ocean-50 text-ocean-700 border border-ocean-200 hover:bg-ocean-100">
+                        🏝️ 必訪景點
+                    </button>
+                    <button onclick="filterMap('activity')" data-filter="activity" class="map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100">
+                        🤿 活動體驗
+                    </button>
+                    <button onclick="filterMap('food')" data-filter="food" class="map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
+                        🍜 推薦美食
+                    </button>
+                </div>
+            </div>
+
+            <!-- Leaflet 地圖容器 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div id="map"></div>
+                <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                    <span>點擊地圖標記可查看詳情與開啟 Google Maps 導航</span>
+                    <span id="mapVisibleCount" class="font-bold text-ocean-700">顯示 18 個地點</span>
+                </div>
+            </div>
+
+            <!-- 精選地點快速清單 -->
+            <div class="space-y-2.5">
+                <h3 class="font-bold text-slate-700 text-sm px-1 flex items-center gap-1.5">
+                    <i data-lucide="list" class="w-4 h-4 text-ocean-600"></i>
+                    精選地點快速清單（點擊定位）
+                </h3>
+                <div id="mapPlaceList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <!-- 由 JavaScript 動態渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 分頁 3：費用明細 -->
+        <section id="tab-expenses" class="tab-panel hidden animate-fade-in space-y-4">
             <!-- 總計看板 -->
-            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 text-center sm:text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <p class="text-xs sm:text-sm font-medium text-slate-500">已知費用總計（團費 ＋ 自費活動 ＋ 共乘估價）</p>
-                    <div class="flex items-baseline justify-center sm:justify-start gap-1.5 mt-1">
-                        <span class="text-3xl sm:text-4xl font-extrabold text-ocean-700">$22,230</span>
-                        <span class="text-sm font-semibold text-slate-400">TWD</span>
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500">目前總花費（自動即時加總）</p>
+                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                            <span id="expenseTotalAmount" class="text-3xl sm:text-4xl font-extrabold text-ocean-700">$22,230</span>
+                            <span class="text-sm font-semibold text-slate-400">TWD</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="openExpenseModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-ocean-600 hover:bg-ocean-700 text-white px-4 py-2.5 rounded-2xl text-sm font-bold shadow-sm transition active:scale-95">
+                            <i data-lucide="plus" class="w-4 h-4"></i> 新增費用
+                        </button>
+                        <button onclick="openResetExpenseModal()" class="inline-flex items-center justify-center gap-1 text-xs font-semibold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-2.5 rounded-2xl transition" title="還原預設費用">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 還原預設
+                        </button>
                     </div>
                 </div>
-                <div class="flex items-center justify-center gap-2 text-xs text-slate-500 bg-sand-100 px-3.5 py-2 rounded-2xl border border-sand-200">
-                    <i data-lucide="users" class="w-4 h-4 text-ocean-600"></i>
-                    <span>兩大一小（三人房）</span>
+
+                <!-- 類別小計膠囊 -->
+                <div id="expenseCategorySubtotals" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
+                    <!-- 由 JavaScript 動態渲染 -->
                 </div>
+
+                <p class="text-[11px] text-slate-400 flex items-center gap-1">
+                    <i data-lucide="smartphone" class="w-3 h-3"></i>
+                    所有新增與修改皆自動儲存在此手機瀏覽器中（兩大一小・三人房）
+                </p>
             </div>
 
-            <!-- 1. 旅行社團費 -->
+            <!-- 費用項目列表 -->
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="px-5 py-3 bg-ocean-50/70 border-b border-ocean-100 flex items-center justify-between">
                     <h2 class="font-bold text-ocean-900 text-sm flex items-center gap-1.5">
-                        <i data-lucide="briefcase" class="w-4 h-4"></i> 旅行社三人房團費
+                        <i data-lucide="receipt" class="w-4 h-4"></i> 費用明細清單
                     </h2>
-                    <span class="font-extrabold text-ocean-700 text-sm">$14,700</span>
+                    <span id="expenseCountLabel" class="text-xs font-semibold text-ocean-700">共 9 筆</span>
                 </div>
-                <div class="p-4 sm:p-5 text-sm text-slate-700">
-                    <div class="flex justify-between items-center font-medium">
-                        <span>三人房（3 人 × $4,900）</span>
-                        <span class="font-bold">$14,700</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                        含車資、保險、來回船票、2 天洪媽媽早餐券、1 晚 BBQ、2 晚住宿、2 人 1 台機車。
-                    </p>
-                </div>
-            </div>
-
-            <!-- 2. 自費活動明細 -->
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
-                <div class="px-5 py-3 bg-ocean-50/70 border-b border-ocean-100 flex items-center justify-between">
-                    <h2 class="font-bold text-ocean-900 text-sm flex items-center gap-1.5">
-                        <i data-lucide="waves" class="w-4 h-4"></i> 已確認付費自費活動明細
-                    </h2>
-                    <span class="font-extrabold text-ocean-700 text-sm">小計 $7,200</span>
-                </div>
-                <div class="divide-y divide-slate-100 text-sm">
-                    <div class="px-5 py-3 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="font-bold text-slate-800">12/25 15:30 SUP 立槳體驗</div>
-                            <div class="text-xs text-slate-500">2人共板×1 ($1,800) ＋ 1人1板×1 ($1,200)</div>
-                        </div>
-                        <span class="font-bold text-slate-800 whitespace-nowrap">$3,000</span>
-                    </div>
-                    <div class="px-5 py-3 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="font-bold text-slate-800">12/26 09:00 浮潛體驗</div>
-                            <div class="text-xs text-slate-500">3 人（$400 / 人）</div>
-                        </div>
-                        <span class="font-bold text-slate-800 whitespace-nowrap">$1,200</span>
-                    </div>
-                    <div class="px-5 py-3 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="font-bold text-slate-800">12/26 13:00 潮間帶生態導覽</div>
-                            <div class="text-xs text-slate-500">3 人（$150 / 人）</div>
-                        </div>
-                        <span class="font-bold text-slate-800 whitespace-nowrap">$450</span>
-                    </div>
-                    <div class="px-5 py-3 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="font-bold text-slate-800">12/26 15:00 電動衝浪板體驗</div>
-                            <div class="text-xs text-slate-500">1人1板 × 3 人（$650 / 人）</div>
-                        </div>
-                        <span class="font-bold text-slate-800 whitespace-nowrap">$1,950</span>
-                    </div>
-                    <div class="px-5 py-3 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="font-bold text-slate-800">12/26 20:00 夜間生態導覽</div>
-                            <div class="text-xs text-slate-500">3 人（$150 / 人）</div>
-                        </div>
-                        <span class="font-bold text-slate-800 whitespace-nowrap">$450</span>
-                    </div>
-                    <div class="px-5 py-3 flex items-center justify-between gap-2 bg-sand-50/60">
-                        <div>
-                            <div class="font-bold text-slate-800">浮潛全新咬嘴加購</div>
-                            <div class="text-xs text-slate-500">3 個（$50 / 個）</div>
-                        </div>
-                        <span class="font-bold text-slate-800 whitespace-nowrap">$150</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. 去程共乘車資 -->
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
-                <div class="px-5 py-3 bg-ocean-50/70 border-b border-ocean-100 flex items-center justify-between">
-                    <h2 class="font-bold text-ocean-900 text-sm flex items-center gap-1.5">
-                        <i data-lucide="car" class="w-4 h-4"></i> 去程共乘接駁車資
-                    </h2>
-                    <span class="font-extrabold text-ocean-700 text-sm">$330</span>
-                </div>
-                <div class="p-4 sm:p-5 text-sm text-slate-700">
-                    <div class="flex justify-between items-center font-medium">
-                        <span>泰山仁愛路 112 號 ➔ 板橋江子翠／柏翠里</span>
-                        <span class="font-bold whitespace-nowrap">$330</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1.5">
-                        6 人座多元計程車估價（原價 $380，折扣後估價 $330），實際金額與友人分攤方式依當日帳單為準。
-                    </p>
+                <div id="expenseListContainer" class="divide-y divide-slate-100">
+                    <!-- 由 JavaScript 動態渲染 -->
                 </div>
             </div>
         </section>
@@ -474,6 +506,65 @@
         </div>
     </div>
 
+    <!-- 新增 / 編輯費用彈窗 -->
+    <div id="expenseModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-xl animate-fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="expenseModalTitle" class="font-bold text-slate-800 text-base">新增費用項目</h3>
+                <button onclick="closeExpenseModal()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-xl">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="expenseForm" onsubmit="saveExpenseForm(event)" class="space-y-3">
+                <input type="hidden" id="expenseEditId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">項目名稱 <span class="text-rose-500">*</span></label>
+                    <input type="text" id="expenseTitleInput" required placeholder="例：麻花捲伴手禮" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">金額 (TWD) <span class="text-rose-500">*</span></label>
+                        <input type="number" id="expenseAmountInput" required min="0" step="1" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">分類</label>
+                        <select id="expenseCategoryInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                            <option value="團費">團費</option>
+                            <option value="自費活動">自費活動</option>
+                            <option value="交通">交通</option>
+                            <option value="餐飲">餐飲</option>
+                            <option value="伴手禮">伴手禮</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">備註</label>
+                    <input type="text" id="expenseNoteInput" placeholder="例：人數、單價或分攤說明" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeExpenseModal()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">取消</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-white bg-ocean-600 hover:bg-ocean-700 transition active:scale-95">儲存項目</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 還原預設費用確認視窗 -->
+    <div id="resetExpenseModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-xl text-center animate-fade-in">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-1">還原預設費用明細？</h3>
+            <p class="text-xs text-slate-500 mb-4">將恢復為初始 9 筆明細（總計 $22,230），您手動新增或修改的紀錄會被清除。</p>
+            <div class="flex gap-2">
+                <button onclick="closeResetExpenseModal()" class="flex-1 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">取消</button>
+                <button onclick="confirmResetExpenses()" class="flex-1 py-2 rounded-xl text-sm font-semibold text-white bg-amber-600 hover:bg-amber-700">確定還原</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 輕提示 Toast -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300">
         已儲存
@@ -542,6 +633,360 @@
         const STORAGE_KEY = 'xiaoliuqiu_2026_checklist_v1';
         let checklistState = loadChecklist();
         let currentDay = 'day1';
+
+        // --- 預設費用明細資料 ---
+        const DEFAULT_EXPENSES = [
+            { id: 'e1', title: '旅行社團費（三人房 3人 × $4,900）', amount: 14700, category: '團費', note: '含車資、保險、來回船票、2天洪媽媽早餐券、D1 BBQ、2晚住宿、2人1台機車' },
+            { id: 'e2', title: '12/25 15:30 SUP 立槳（2人共板×1）', amount: 1800, category: '自費活動', note: '1800元' },
+            { id: 'e3', title: '12/25 15:30 SUP 立槳（1人1板×1）', amount: 1200, category: '自費活動', note: '1200元' },
+            { id: 'e4', title: '12/26 09:00 浮潛（3人）', amount: 1200, category: '自費活動', note: '400/人 × 3' },
+            { id: 'e5', title: '12/26 13:00 潮間帶生態導覽（3人）', amount: 450, category: '自費活動', note: '150/人 × 3' },
+            { id: 'e6', title: '12/26 15:00 電動衝浪板（1人1板×3人）', amount: 1950, category: '自費活動', note: '650/人 × 3' },
+            { id: 'e7', title: '12/26 20:00 夜間生態導覽（3人）', amount: 450, category: '自費活動', note: '150/人 × 3' },
+            { id: 'e8', title: '浮潛用全新咬嘴（3個）', amount: 150, category: '自費活動', note: '50/個 × 3' },
+            { id: 'e9', title: '去程共乘接駁車（預估）', amount: 330, category: '交通', note: '泰山仁愛路112號 → 板橋江子翠2號出口（6人座多元，依當日帳單為準）' }
+        ];
+
+        const EXPENSE_STORAGE_KEY = 'xiaoliuqiu_2026_expenses_v1';
+        let expenseState = loadExpenses();
+
+        // --- 小琉球地圖地點資料 ---
+        const MAP_PLACES = [
+            // 住宿與碼頭（藍紫色）
+            { id: 'p1', name: '白沙尾觀光港', category: 'stay', lat: 22.3532, lng: 120.3801, note: '下船領車處' },
+            { id: 'p2', name: '嶼景民宿', category: 'stay', lat: 22.3422, lng: 120.3854, note: '住宿地點 & 12/25 13:00 領起司捲' },
+            // 必訪景點（海洋綠）
+            { id: 'p3', name: '花瓶岩', category: 'spot', lat: 22.3556, lng: 120.3812, note: '必拍地標、退潮看小魚' },
+            { id: 'p4', name: '美人洞 & 望海亭', category: 'spot', lat: 22.3538, lng: 120.3702, note: '步道平緩、居高臨下看海龜' },
+            { id: 'p5', name: '山豬溝生態步道', category: 'spot', lat: 22.3375, lng: 120.3606, note: '礁岩木棧道' },
+            { id: 'p6', name: '烏鬼洞', category: 'spot', lat: 22.3346, lng: 120.3592, note: '珊瑚礁洞穴景觀' },
+            { id: 'p7', name: '落日亭', category: 'spot', lat: 22.3302, lng: 120.3614, note: '看海夕陽秘境' },
+            { id: 'p8', name: '厚石魚澳 / 紅番石 / 觀音石', category: 'spot', lat: 22.3268, lng: 120.3735, note: '東側絕美海岸線' },
+            { id: 'p9', name: '旭日亭', category: 'spot', lat: 22.3396, lng: 120.3845, note: '東側海景第一排' },
+            // 活動體驗（活力橘）
+            { id: 'p10', name: 'SUP / 浮潛熱門海域', category: 'activity', lat: 22.3548, lng: 120.3770, note: '花瓶岩/美人洞周邊，實際集合點以業者通知為準' },
+            { id: 'p11', name: '杉福潮間帶', category: 'activity', lat: 22.3435, lng: 120.3632, note: '生態導覽熱門區' },
+            { id: 'p12', name: '肚仔坪潮間帶', category: 'activity', lat: 22.3478, lng: 120.3665, note: '備選生態導覽區' },
+            // 推薦美食（暖黃/紅色）
+            { id: 'p13', name: '洪媽媽早餐店', category: 'food', lat: 22.3485, lng: 120.3792, note: '含餐早餐券（琉球粿、賓士包）' },
+            { id: 'p14', name: '相思麵', category: 'food', lat: 22.3468, lng: 120.3738, note: 'Day 1 午餐推薦' },
+            { id: 'p15', name: '大福羊肉海鮮店', category: 'food', lat: 22.3342, lng: 120.3732, note: 'Day 1 午餐熱炒' },
+            { id: 'p16', name: 'YOYO 起司捲', category: 'food', lat: 22.3502, lng: 120.3810, note: '12/25 13:00 招待同款店址' },
+            { id: 'p17', name: '高記在地小吃', category: 'food', lat: 22.3496, lng: 120.3822, note: 'Day 2 晚餐推薦' },
+            { id: 'p18', name: '阿對麵店', category: 'food', lat: 22.3516, lng: 120.3818, note: 'Day 2 晚餐推薦（鬼頭刀炒飯）' }
+        ];
+
+        const MAP_CATEGORY_META = {
+            stay: { label: '住宿與碼頭', color: '#6366f1', emoji: '🏠', badgeClass: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+            spot: { label: '必訪景點', color: '#0d9488', emoji: '🏝️', badgeClass: 'bg-ocean-100 text-ocean-800 border-ocean-200' },
+            activity: { label: '活動體驗', color: '#f97316', emoji: '🤿', badgeClass: 'bg-orange-100 text-orange-800 border-orange-200' },
+            food: { label: '推薦美食', color: '#e11d48', emoji: '🍜', badgeClass: 'bg-rose-100 text-rose-800 border-rose-200' }
+        };
+
+        let leafletMap = null;
+        let mapMarkers = {};
+        let currentMapFilter = 'all';
+
+        function initMap() {
+            if (leafletMap || !window.L) return;
+            leafletMap = L.map('map', {
+                center: [22.341, 120.371],
+                zoom: 13.5,
+                scrollWheelZoom: false
+            });
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(leafletMap);
+
+            MAP_PLACES.forEach(place => {
+                const meta = MAP_CATEGORY_META[place.category];
+                const icon = L.divIcon({
+                    className: 'custom-div-icon',
+                    html: `<div class="map-pin" style="background-color:${meta.color};"><span class="map-pin-inner">${meta.emoji}</span></div>`,
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 30],
+                    popupAnchor: [0, -28]
+                });
+                const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`;
+                const popupHtml = `
+                    <div class="min-w-[190px] space-y-1.5">
+                        <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${meta.badgeClass}">${meta.label}</span>
+                        <div class="font-bold text-slate-800 text-sm leading-snug">${escapeHtml(place.name)}</div>
+                        <p class="text-xs text-slate-600 leading-relaxed m-0">${escapeHtml(place.note)}</p>
+                        <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex w-full items-center justify-center gap-1.5 bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition no-underline">
+                            開啟 Google Maps 導航
+                        </a>
+                    </div>
+                `;
+                const marker = L.marker([place.lat, place.lng], { icon }).bindPopup(popupHtml);
+                marker.addTo(leafletMap);
+                mapMarkers[place.id] = marker;
+            });
+
+            renderMapPlaceList();
+        }
+
+        function renderMapPlaceList() {
+            const listEl = document.getElementById('mapPlaceList');
+            const filtered = currentMapFilter === 'all'
+                ? MAP_PLACES
+                : MAP_PLACES.filter(p => p.category === currentMapFilter);
+
+            document.getElementById('mapVisibleCount').textContent = `顯示 ${filtered.length} 個地點`;
+
+            listEl.innerHTML = filtered.map(place => {
+                const meta = MAP_CATEGORY_META[place.category];
+                return `
+                    <button onclick="focusMapPlace('${place.id}')" class="text-left bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 hover:border-ocean-300 hover:bg-ocean-50/40 transition flex items-start gap-3 active:scale-[0.98]">
+                        <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base flex-shrink-0 text-white shadow-sm" style="background-color:${meta.color};">
+                            ${meta.emoji}
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <span class="font-bold text-slate-800 text-sm truncate">${escapeHtml(place.name)}</span>
+                            </div>
+                            <p class="text-xs text-slate-500 leading-snug line-clamp-2">${escapeHtml(place.note)}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.filterMap = (category) => {
+            currentMapFilter = category;
+            document.querySelectorAll('.map-pill').forEach(btn => {
+                const f = btn.dataset.filter;
+                if (f === category) {
+                    if (f === 'all') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-slate-800 text-white shadow-sm';
+                    if (f === 'stay') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-indigo-600 text-white shadow-sm';
+                    if (f === 'spot') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-ocean-600 text-white shadow-sm';
+                    if (f === 'activity') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-orange-500 text-white shadow-sm';
+                    if (f === 'food') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-rose-600 text-white shadow-sm';
+                } else {
+                    if (f === 'all') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+                    if (f === 'stay') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100';
+                    if (f === 'spot') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-ocean-50 text-ocean-700 border border-ocean-200 hover:bg-ocean-100';
+                    if (f === 'activity') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100';
+                    if (f === 'food') btn.className = 'map-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100';
+                }
+            });
+
+            if (leafletMap) {
+                MAP_PLACES.forEach(place => {
+                    const marker = mapMarkers[place.id];
+                    if (!marker) return;
+                    if (category === 'all' || place.category === category) {
+                        if (!leafletMap.hasLayer(marker)) marker.addTo(leafletMap);
+                    } else {
+                        if (leafletMap.hasLayer(marker)) leafletMap.removeLayer(marker);
+                    }
+                });
+            }
+            renderMapPlaceList();
+        };
+
+        window.focusMapPlace = (id) => {
+            const place = MAP_PLACES.find(p => p.id === id);
+            const marker = mapMarkers[id];
+            if (!place || !marker || !leafletMap) return;
+            document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            leafletMap.flyTo([place.lat, place.lng], 15, { duration: 0.7 });
+            setTimeout(() => marker.openPopup(), 400);
+        };
+
+        window.resetMapView = () => {
+            if (!leafletMap) return;
+            leafletMap.flyTo([22.341, 120.371], 13.5, { duration: 0.6 });
+        };
+
+        function loadExpenses() {
+            try {
+                const raw = localStorage.getItem(EXPENSE_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn('費用明細 localStorage 讀取失敗', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_EXPENSES));
+        }
+
+        function saveExpenses() {
+            try {
+                localStorage.setItem(EXPENSE_STORAGE_KEY, JSON.stringify(expenseState));
+            } catch (e) {
+                console.warn('費用明細 localStorage 儲存失敗', e);
+            }
+        }
+
+        function getCategoryBadgeClass(cat) {
+            switch (cat) {
+                case '團費': return 'bg-ocean-100 text-ocean-800 border-ocean-200';
+                case '自費活動': return 'bg-sky-100 text-sky-800 border-sky-200';
+                case '交通': return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+                case '餐飲': return 'bg-rose-100 text-rose-800 border-rose-200';
+                case '伴手禮': return 'bg-amber-100 text-amber-800 border-amber-200';
+                default: return 'bg-slate-100 text-slate-700 border-slate-200';
+            }
+        }
+
+        // --- 渲染費用明細 ---
+        function renderExpenses() {
+            const total = expenseState.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+            document.getElementById('expenseTotalAmount').textContent = `$${total.toLocaleString()}`;
+            document.getElementById('expenseCountLabel').textContent = `共 ${expenseState.length} 筆`;
+
+            // 類別小計
+            const categoryOrder = ['團費', '自費活動', '交通', '餐飲', '伴手禮', '其他'];
+            const subtotals = {};
+            expenseState.forEach(item => {
+                const cat = item.category || '其他';
+                subtotals[cat] = (subtotals[cat] || 0) + (Number(item.amount) || 0);
+            });
+            const subEl = document.getElementById('expenseCategorySubtotals');
+            subEl.innerHTML = categoryOrder
+                .filter(cat => subtotals[cat] !== undefined)
+                .map(cat => `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border ${getCategoryBadgeClass(cat)}">
+                        ${escapeHtml(cat)} $${subtotals[cat].toLocaleString()}
+                    </span>
+                `).join('');
+
+            // 項目列表
+            const listEl = document.getElementById('expenseListContainer');
+            if (expenseState.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-8 text-center text-sm text-slate-400">
+                        目前沒有任何費用明細，請點擊上方「新增費用」加入項目。
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = expenseState.map(item => `
+                    <div class="px-4 sm:px-5 py-3.5 flex items-start justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${getCategoryBadgeClass(item.category)}">${escapeHtml(item.category || '其他')}</span>
+                                <span class="font-bold text-slate-800 text-sm">${escapeHtml(item.title)}</span>
+                            </div>
+                            ${item.note ? `<p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 flex-shrink-0">
+                            <span class="font-extrabold text-ocean-700 text-sm sm:text-base text-right whitespace-nowrap">$${(Number(item.amount) || 0).toLocaleString()}</span>
+                            <div class="flex items-center justify-end gap-1">
+                                <button onclick="openExpenseModal('${item.id}')" class="p-1.5 text-slate-400 hover:text-ocean-600 hover:bg-ocean-50 rounded-lg transition" title="編輯">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="deleteExpenseItem('${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="刪除">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // --- 費用彈窗與增刪改操作 ---
+        window.openExpenseModal = (id = null) => {
+            const modal = document.getElementById('expenseModal');
+            const titleEl = document.getElementById('expenseModalTitle');
+            const editIdEl = document.getElementById('expenseEditId');
+            const nameEl = document.getElementById('expenseTitleInput');
+            const amountEl = document.getElementById('expenseAmountInput');
+            const catEl = document.getElementById('expenseCategoryInput');
+            const noteEl = document.getElementById('expenseNoteInput');
+
+            if (id) {
+                const item = expenseState.find(i => i.id === id);
+                if (!item) return;
+                titleEl.textContent = '編輯費用項目';
+                editIdEl.value = item.id;
+                nameEl.value = item.title;
+                amountEl.value = item.amount;
+                catEl.value = item.category || '其他';
+                noteEl.value = item.note || '';
+            } else {
+                titleEl.textContent = '新增費用項目';
+                editIdEl.value = '';
+                nameEl.value = '';
+                amountEl.value = '';
+                catEl.value = '餐飲';
+                noteEl.value = '';
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeExpenseModal = () => {
+            const modal = document.getElementById('expenseModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.saveExpenseForm = (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('expenseEditId').value;
+            const title = document.getElementById('expenseTitleInput').value.trim();
+            const amount = Math.max(0, Math.round(Number(document.getElementById('expenseAmountInput').value) || 0));
+            const category = document.getElementById('expenseCategoryInput').value;
+            const note = document.getElementById('expenseNoteInput').value.trim();
+
+            if (!title) return;
+
+            if (editId) {
+                const item = expenseState.find(i => i.id === editId);
+                if (item) {
+                    item.title = title;
+                    item.amount = amount;
+                    item.category = category;
+                    item.note = note;
+                }
+                showToast('已更新費用項目');
+            } else {
+                expenseState.push({
+                    id: 'exp-' + Date.now(),
+                    title,
+                    amount,
+                    category,
+                    note
+                });
+                showToast('已新增費用項目');
+            }
+            saveExpenses();
+            renderExpenses();
+            closeExpenseModal();
+        };
+
+        window.deleteExpenseItem = (id) => {
+            expenseState = expenseState.filter(i => i.id !== id);
+            saveExpenses();
+            renderExpenses();
+            showToast('已刪除該筆費用');
+        };
+
+        window.openResetExpenseModal = () => {
+            const el = document.getElementById('resetExpenseModal');
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        };
+
+        window.closeResetExpenseModal = () => {
+            const el = document.getElementById('resetExpenseModal');
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        };
+
+        window.confirmResetExpenses = () => {
+            expenseState = JSON.parse(JSON.stringify(DEFAULT_EXPENSES));
+            saveExpenses();
+            renderExpenses();
+            closeResetExpenseModal();
+            showToast('已還原預設費用明細');
+        };
 
         function loadChecklist() {
             try {
@@ -734,12 +1179,21 @@
                 btn.classList.add('active');
                 document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
                 document.getElementById(`tab-${target}`).classList.remove('hidden');
+
+                // 切換至島上地圖時初始化並修正容器尺寸避免破圖
+                if (target === 'map') {
+                    initMap();
+                    setTimeout(() => {
+                        if (leafletMap) leafletMap.invalidateSize();
+                    }, 150);
+                }
             });
         });
 
         // --- 初始化 ---
         window.addEventListener('DOMContentLoaded', () => {
             renderItinerary();
+            renderExpenses();
             renderChecklist();
             if (window.lucide) lucide.createIcons();
         });
