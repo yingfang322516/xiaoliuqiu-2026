@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 小琉球三天兩夜聖誕旅遊手冊</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        sand: {
+                            50: '#fdfcf8',
+                            100: '#f9f5eb',
+                            200: '#f0e6d2',
+                            300: '#e2d0b0',
+                            400: '#d1b588',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f3f7f6;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tab-btn {
+            color: #475569;
+        }
+        .tab-btn:hover {
+            background-color: #f0fdfa;
+            color: #0f766e;
+        }
+        .tab-btn.active {
+            background-color: #0f766e;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部海洋風主視覺 -->
+    <header class="hero-gradient text-white shadow-lg relative overflow-hidden">
+        <!-- 波浪裝飾 -->
+        <div class="absolute bottom-0 left-0 right-0 opacity-15 pointer-events-none">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-16">
+                <path d="M0 60L48 68.3C96 76.7 192 93.3 288 88.3C384 83.3 480 56.7 576 48.3C672 40 768 50 864 63.3C960 76.7 1056 93.3 1152 88.3C1248 83.3 1344 56.7 1392 43.3L1440 30V120H1392C1344 120 1248 120 1152 120C1056 120 960 120 864 120C768 120 672 120 576 120C480 120 384 120 288 120C192 120 96 120 48 120H0V60Z" fill="white"/>
+            </svg>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4 pt-6 pb-7 relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium">
+                    <i data-lucide="trees" class="w-3.5 h-3.5 text-ocean-100"></i>
+                    2026 聖誕連假・兩大一小
+                </span>
+                <span class="inline-flex items-center gap-1 bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-medium text-ocean-50">
+                    <i data-lucide="smartphone" class="w-3 h-3"></i>
+                    本機自動儲存
+                </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+                🐢 小琉球三天兩夜旅遊手冊
+            </h1>
+            <p class="text-ocean-50 text-sm mt-1 font-medium">
+                2026/12/25（五）～ 12/27（日）｜嶼景民宿（三人房）
+            </p>
+
+            <!-- 關鍵集合資訊卡片 -->
+            <div class="mt-4 bg-white/15 backdrop-blur-md rounded-2xl p-3.5 border border-white/20 text-xs sm:text-sm space-y-1.5">
+                <div class="flex items-start gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-ocean-100 mt-0.5 flex-shrink-0"></i>
+                    <div>
+                        <span class="font-bold">集合出發：</span>12/25（五）04:20 發車<br>
+                        板橋江子翠 2 號出口（家樂福超市板橋文化店門口）<br>
+                        <span class="text-ocean-100 text-xs">新北市板橋區文化路二段 313 號 B1</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 pt-1 border-t border-white/15">
+                    <i data-lucide="ship" class="w-4 h-4 text-ocean-100 flex-shrink-0"></i>
+                    <span><span class="font-bold">鹽埔線船班：</span>去 12/25 10:50｜回 12/27 11:30（約 20 分）</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 黏性分頁籤導覽列 -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-3xl mx-auto px-2 sm:px-4">
+            <div class="flex items-center overflow-x-auto no-scrollbar gap-1 sm:gap-2 py-2" id="navTabs">
+                <button data-tab="itinerary" class="tab-btn active flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+                    <i data-lucide="calendar-days" class="w-4 h-4"></i> 行程表
+                </button>
+                <button data-tab="expenses" class="tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+                    <i data-lucide="wallet" class="w-4 h-4"></i> 費用明細
+                </button>
+                <button data-tab="food" class="tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+                    <i data-lucide="utensils" class="w-4 h-4"></i> 三餐自理推薦
+                </button>
+                <button data-tab="checklist" class="tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+                    <i data-lucide="check-square" class="w-4 h-4"></i> 氣候與打包
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5">
+
+        <!-- 分頁 1：行程表 -->
+        <section id="tab-itinerary" class="tab-panel animate-fade-in">
+            <!-- Day 切換膠囊 -->
+            <div class="flex bg-sand-100 p-1 rounded-2xl border border-sand-200 mb-4 overflow-x-auto no-scrollbar">
+                <button onclick="selectDay('day1')" data-day="day1" class="day-pill flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-ocean-600 text-white shadow-sm">
+                    Day 1｜12/25（五）
+                </button>
+                <button onclick="selectDay('day2')" data-day="day2" class="day-pill flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap text-slate-600 hover:text-ocean-700">
+                    Day 2｜12/26（六）
+                </button>
+                <button onclick="selectDay('day3')" data-day="day3" class="day-pill flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap text-slate-600 hover:text-ocean-700">
+                    Day 3｜12/27（日）
+                </button>
+            </div>
+
+            <!-- 每日重點提示 -->
+            <div id="daySummaryBox" class="mb-4 rounded-2xl bg-ocean-50 border border-ocean-200/80 p-3.5 text-xs sm:text-sm text-ocean-900 flex items-start gap-2.5">
+                <i data-lucide="info" class="w-4 h-4 text-ocean-600 mt-0.5 flex-shrink-0"></i>
+                <span id="daySummaryText"></span>
+            </div>
+
+            <!-- 時間軸卡片容器 -->
+            <div id="itineraryList" class="space-y-3">
+                <!-- 由 JavaScript 動態渲染 -->
+            </div>
+        </section>
+
+        <!-- 分頁 2：費用明細 -->
+        <section id="tab-expenses" class="tab-panel hidden animate-fade-in space-y-5">
+            <!-- 總計看板 -->
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 text-center sm:text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">已知費用總計（團費 ＋ 自費活動 ＋ 共乘估價）</p>
+                    <div class="flex items-baseline justify-center sm:justify-start gap-1.5 mt-1">
+                        <span class="text-3xl sm:text-4xl font-extrabold text-ocean-700">$22,230</span>
+                        <span class="text-sm font-semibold text-slate-400">TWD</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-2 text-xs text-slate-500 bg-sand-100 px-3.5 py-2 rounded-2xl border border-sand-200">
+                    <i data-lucide="users" class="w-4 h-4 text-ocean-600"></i>
+                    <span>兩大一小（三人房）</span>
+                </div>
+            </div>
+
+            <!-- 1. 旅行社團費 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 py-3 bg-ocean-50/70 border-b border-ocean-100 flex items-center justify-between">
+                    <h2 class="font-bold text-ocean-900 text-sm flex items-center gap-1.5">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i> 旅行社三人房團費
+                    </h2>
+                    <span class="font-extrabold text-ocean-700 text-sm">$14,700</span>
+                </div>
+                <div class="p-4 sm:p-5 text-sm text-slate-700">
+                    <div class="flex justify-between items-center font-medium">
+                        <span>三人房（3 人 × $4,900）</span>
+                        <span class="font-bold">$14,700</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                        含車資、保險、來回船票、2 天洪媽媽早餐券、1 晚 BBQ、2 晚住宿、2 人 1 台機車。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. 自費活動明細 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 py-3 bg-ocean-50/70 border-b border-ocean-100 flex items-center justify-between">
+                    <h2 class="font-bold text-ocean-900 text-sm flex items-center gap-1.5">
+                        <i data-lucide="waves" class="w-4 h-4"></i> 已確認付費自費活動明細
+                    </h2>
+                    <span class="font-extrabold text-ocean-700 text-sm">小計 $7,200</span>
+                </div>
+                <div class="divide-y divide-slate-100 text-sm">
+                    <div class="px-5 py-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-slate-800">12/25 15:30 SUP 立槳體驗</div>
+                            <div class="text-xs text-slate-500">2人共板×1 ($1,800) ＋ 1人1板×1 ($1,200)</div>
+                        </div>
+                        <span class="font-bold text-slate-800 whitespace-nowrap">$3,000</span>
+                    </div>
+                    <div class="px-5 py-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-slate-800">12/26 09:00 浮潛體驗</div>
+                            <div class="text-xs text-slate-500">3 人（$400 / 人）</div>
+                        </div>
+                        <span class="font-bold text-slate-800 whitespace-nowrap">$1,200</span>
+                    </div>
+                    <div class="px-5 py-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-slate-800">12/26 13:00 潮間帶生態導覽</div>
+                            <div class="text-xs text-slate-500">3 人（$150 / 人）</div>
+                        </div>
+                        <span class="font-bold text-slate-800 whitespace-nowrap">$450</span>
+                    </div>
+                    <div class="px-5 py-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-slate-800">12/26 15:00 電動衝浪板體驗</div>
+                            <div class="text-xs text-slate-500">1人1板 × 3 人（$650 / 人）</div>
+                        </div>
+                        <span class="font-bold text-slate-800 whitespace-nowrap">$1,950</span>
+                    </div>
+                    <div class="px-5 py-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-slate-800">12/26 20:00 夜間生態導覽</div>
+                            <div class="text-xs text-slate-500">3 人（$150 / 人）</div>
+                        </div>
+                        <span class="font-bold text-slate-800 whitespace-nowrap">$450</span>
+                    </div>
+                    <div class="px-5 py-3 flex items-center justify-between gap-2 bg-sand-50/60">
+                        <div>
+                            <div class="font-bold text-slate-800">浮潛全新咬嘴加購</div>
+                            <div class="text-xs text-slate-500">3 個（$50 / 個）</div>
+                        </div>
+                        <span class="font-bold text-slate-800 whitespace-nowrap">$150</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 去程共乘車資 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 py-3 bg-ocean-50/70 border-b border-ocean-100 flex items-center justify-between">
+                    <h2 class="font-bold text-ocean-900 text-sm flex items-center gap-1.5">
+                        <i data-lucide="car" class="w-4 h-4"></i> 去程共乘接駁車資
+                    </h2>
+                    <span class="font-extrabold text-ocean-700 text-sm">$330</span>
+                </div>
+                <div class="p-4 sm:p-5 text-sm text-slate-700">
+                    <div class="flex justify-between items-center font-medium">
+                        <span>泰山仁愛路 112 號 ➔ 板橋江子翠／柏翠里</span>
+                        <span class="font-bold whitespace-nowrap">$330</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1.5">
+                        6 人座多元計程車估價（原價 $380，折扣後估價 $330），實際金額與友人分攤方式依當日帳單為準。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分頁 3：三餐自理推薦 -->
+        <section id="tab-food" class="tab-panel hidden animate-fade-in space-y-4">
+            <!-- 用餐小提醒 -->
+            <div class="bg-sand-100 border border-sand-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5">
+                <i data-lucide="lightbulb" class="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0"></i>
+                <div class="space-y-1">
+                    <p class="font-bold text-slate-800">小琉球用餐小提醒</p>
+                    <p>• 12 月底冬季部分小店可能不定期公休，出發前請先查 <strong>Google Maps 營業狀態</strong>。</p>
+                    <p>• 島上多數小吃店、麵店與熱炒店<strong>僅收現金</strong>，請備妥百元鈔與零錢。</p>
+                    <p>• 宵夜名店<strong>小蝌蚪起司餅</strong>須於當天上午 <strong>10:00 準時電話預訂</strong>，有訂到再去拿即可。</p>
+                </div>
+            </div>
+
+            <!-- Day 1 午餐 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 py-3 bg-ocean-50/70 border-b border-ocean-100 flex items-center justify-between">
+                    <h3 class="font-bold text-ocean-900 text-sm">Day 1 午餐（12/25 12:00–13:00）</h3>
+                    <span class="text-[11px] font-bold bg-white text-ocean-700 px-2.5 py-0.5 rounded-full border border-ocean-100">親子好坐</span>
+                </div>
+                <div class="divide-y divide-slate-100 p-2 sm:p-3 text-sm">
+                    <div class="p-3">
+                        <div class="font-bold text-slate-800">相思麵</div>
+                        <p class="text-xs text-slate-600 mt-0.5">小琉球人氣古早味，乾麵、肉燥飯與炸物很受歡迎（熱門店，建議避開尖峰）。</p>
+                    </div>
+                    <div class="p-3">
+                        <div class="font-bold text-slate-800">大福羊肉海鮮店</div>
+                        <p class="text-xs text-slate-600 mt-0.5">有冷氣且出餐穩定，適合點炒飯、羊肉湯、酥炸鬼頭刀等家常菜。</p>
+                    </div>
+                    <div class="p-3">
+                        <div class="font-bold text-slate-800">老李蔥油餅 ／ 廟口點心站</div>
+                        <p class="text-xs text-slate-600 mt-0.5">如果早餐吃得晚還不太餓，可簡單買點心墊胃，等 13:00 領起司捲與晚上 BBQ。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 午餐 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 py-3 bg-amber-50 border-b border-amber-100 flex items-center justify-between">
+                    <h3 class="font-bold text-amber-900 text-sm">Day 2 午餐（12/26 11:00–12:30）</h3>
+                    <span class="text-[11px] font-bold bg-white text-amber-700 px-2.5 py-0.5 rounded-full border border-amber-200">外帶為主・省時</span>
+                </div>
+                <div class="divide-y divide-slate-100 p-2 sm:p-3 text-sm">
+                    <div class="p-3">
+                        <div class="font-bold text-slate-800">阿婆飯糰 ／ 港口周邊便當飯捲</div>
+                        <p class="text-xs text-slate-600 mt-0.5">浮潛後只有 1.5 小時，買了直接回民宿邊吹頭髮邊吃，最保險不遲到。</p>
+                    </div>
+                    <div class="p-3">
+                        <div class="font-bold text-slate-800">YOYO 起司捲</div>
+                        <p class="text-xs text-slate-600 mt-0.5">出餐快、小朋友接受度高，適合外帶當輕食午餐。</p>
+                    </div>
+                    <div class="p-3">
+                        <div class="font-bold text-slate-800">7-11 ／ 全家便利商店</div>
+                        <p class="text-xs text-slate-600 mt-0.5">白沙尾碼頭與市區都有，若浮潛完太累不想找店，直接買熟食回民宿最輕鬆。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 晚餐 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 py-3 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between">
+                    <h3 class="font-bold text-rose-900 text-sm">Day 2 晚餐（12/26 18:30–19:45）</h3>
+                    <span class="text-[11px] font-bold bg-white text-rose-700 px-2.5 py-0.5 rounded-full border border-rose-200">暖胃熱食</span>
+                </div>
+                <div class="divide-y divide-slate-100 p-2 sm:p-3 text-sm">
+                    <div class="p-3">
+                        <div class="font-bold text-slate-800">高記在地小吃 ／ 阿對麵店</div>
+                        <p class="text-xs text-slate-600 mt-0.5">招牌鬼頭刀炒飯、鮪魚蓋飯與鮮魚湯，份量足且補充體力快。</p>
+                    </div>
+                    <div class="p-3">
+                        <div class="font-bold text-slate-800">社區麵店</div>
+                        <p class="text-xs text-slate-600 mt-0.5">玩了一整天水，來一碗熱騰騰的鍋燒意麵或海鮮粥暖胃最舒服。</p>
+                    </div>
+                    <div class="p-3">
+                        <div class="font-bold text-slate-800">達欣餐廳 ／ 莊家海鮮熱炒</div>
+                        <p class="text-xs text-slate-600 mt-0.5">想坐下來吃桌菜熱炒建議先電話訂位，確保不耽誤 20:00 的夜間生態導覽。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 午餐 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="px-5 py-3 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
+                    <h3 class="font-bold text-sky-900 text-sm">Day 3 午餐（12/27 北返途中）</h3>
+                    <span class="text-[11px] font-bold bg-white text-sky-700 px-2.5 py-0.5 rounded-full border border-sky-200">休息站自理</span>
+                </div>
+                <div class="p-4 text-sm text-slate-700">
+                    <p class="font-bold text-slate-800">國道服務區（依遊覽車領隊路線安排）</p>
+                    <p class="text-xs text-slate-600 mt-1">
+                        小建議：早上吃洪媽媽早餐時，可以順手多買一兩份<strong>琉球粿、賓士包</strong>或前一天買的<strong>麻花捲</strong>放隨身包包，防止小朋友在船上或高速公路提前喊餓。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分頁 4：氣候與打包清單 -->
+        <section id="tab-checklist" class="tab-panel hidden animate-fade-in space-y-5">
+            <!-- 氣候卡片 -->
+            <div class="bg-gradient-to-br from-sky-50 via-ocean-50 to-sand-50 rounded-3xl p-5 border border-ocean-200/70 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-white p-2 rounded-xl shadow-sm text-amber-500">
+                            <i data-lucide="sun" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <h2 class="font-bold text-slate-800 text-base">12 月底小琉球氣候概況</h2>
+                            <p class="text-xs text-slate-500">不受東北季風直吹・冬季適合水上活動</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xl sm:text-2xl font-extrabold text-ocean-700">20~24°C</div>
+                        <div class="text-[11px] text-slate-500">白天舒適</div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-2">
+                    白天有太陽時溫暖舒適、水質清澈能見度極佳；但<strong>早晚、騎車吹海風、以及玩水上岸時偏涼</strong>（體感約 16~18°C），加上凌晨 04:20 台北出發氣溫低，務必採用<strong>洋蔥式穿搭</strong>並帶防風外套。
+                </p>
+            </div>
+
+            <!-- 打包清單進度與操作卡片 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-bold text-slate-800 text-base flex items-center gap-1.5">
+                                <i data-lucide="luggage" class="w-5 h-5 text-ocean-600"></i>
+                                行李打包與確認清單
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5" id="progressText">已準備 0 / 0 項</p>
+                        </div>
+                        <button onclick="openResetModal()" class="text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl transition flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 重設勾選
+                        </button>
+                    </div>
+
+                    <!-- 進度條 -->
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-ocean-500 to-ocean-600 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+                    </div>
+
+                    <!-- 新增自訂項目 -->
+                    <form onsubmit="addCustomItem(event)" class="flex flex-col sm:flex-row gap-2 pt-1">
+                        <select id="newItemCategory" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-ocean-500 sm:w-36">
+                            <option value="下水與保暖">下水與保暖</option>
+                            <option value="證件與金錢">證件與金錢</option>
+                            <option value="個人用品">個人用品</option>
+                            <option value="親子/行車提醒">親子/行車提醒</option>
+                        </select>
+                        <div class="flex gap-2 flex-1">
+                            <input type="text" id="newItemText" placeholder="新增自訂打包項目..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                            <button type="submit" class="bg-ocean-600 hover:bg-ocean-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition active:scale-95 whitespace-nowrap">
+                                新增
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 分類清單容器 -->
+                <div id="checklistContainer" class="divide-y divide-slate-100">
+                    <!-- 由 JavaScript 動態渲染 -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="text-center py-6 px-4 text-xs text-slate-500 border-t border-slate-200/70 bg-white/60 mt-4">
+        2026 小琉球聖誕家庭旅行手冊｜純單機記憶版（勾選狀態儲存於本機瀏覽器）
+    </footer>
+
+    <!-- 自訂重設確認視窗（不使用原生 confirm()） -->
+    <div id="resetModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-xl text-center animate-fade-in">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-1">重設所有勾選狀態？</h3>
+            <p class="text-xs text-slate-500 mb-4">會清除目前已打勾的進度（保留您新增的自訂項目）。</p>
+            <div class="flex gap-2">
+                <button onclick="closeResetModal()" class="flex-1 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">取消</button>
+                <button onclick="confirmResetChecklist()" class="flex-1 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700">確定重設</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 輕提示 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+        已儲存
+    </div>
+
+    <script>
+        // --- 行程資料定義 ---
+        const ITINERARY_DATA = {
+            day1: {
+                summary: 'Day 1（12/25）：04:20 板橋出發 ➔ 10:50 搭船 ➔ 13:00 嶼景 1F 領起司捲 ➔ 15:30 夕陽 SUP ➔ 18:30 BBQ',
+                items: [
+                    { time: '04:20', title: '板橋江子翠 2 號出口集合發車', tag: 'transport', note: '家樂福超市板橋文化店門口（新北市板橋區文化路二段 313 號 B1）。車上補眠，建議帶頸枕/小毯子。' },
+                    { time: '10:15 - 10:50', title: '抵鹽埔漁港領船票、排隊登船', tag: 'transport', note: '預計 10:50 船班，船程約 20 分鐘。' },
+                    { time: '11:10 - 12:00', title: '抵達小琉球、領取機車、嶼景寄放行李', tag: 'normal', note: '團費含 2 人 1 台，兩大一小留意現場加租或雙載安全帽。' },
+                    { time: '12:00 - 13:00', title: '午餐自理', tag: 'food', note: '可參考「三餐自理推薦」分頁挑選有座位的店家。' },
+                    { time: '13:00', title: '嶼景 1F 領取「聖誕 Q 婆婆」招待起司捲', tag: 'included', note: 'YOYO 起司捲；大人免費、小孩自行購買（口味已統計）。' },
+                    { time: '13:15 - 14:45', title: '陸上景點輕鬆走', tag: 'normal', note: '花瓶岩、美人洞 & 望海亭（由上往下有機會看見海龜）。' },
+                    { time: '14:45 - 15:15', title: '回民宿 Check-in、換裝下水衣物', tag: 'normal', note: '稍作休息，準備前往 SUP 集合點。' },
+                    { time: '15:30 - 17:30', title: '【已付費】SUP 立槳體驗（夕陽場）', tag: 'paid', note: '2 人共板 × 1 ＋ 1 人 1 板 × 1。夕陽西下光線最美！' },
+                    { time: '17:30 - 18:30', title: '回民宿盥洗換裝', tag: 'normal', note: '上岸後立刻擦乾身體避免吹海風著涼。' },
+                    { time: '18:30 - 20:00', title: '【含餐】晚餐 BBQ 露天炭烤', tag: 'included', note: '玩完水大吃一頓補充體力。' },
+                    { time: '20:00 -', title: '回民宿休息', tag: 'normal', note: '凌晨出發較累，早點休息為明天大滿貫蓄力！' }
+                ]
+            },
+            day2: {
+                summary: 'Day 2（12/26）：高強度水上水下大滿貫！早浮潛、午潮間帶、下午電動衝浪板、晚夜觀。',
+                items: [
+                    { time: '07:30 - 08:30', title: '【含餐】洪媽媽早餐券', tag: 'included', note: '浮潛前勿吃太飽，避免在海上暈浪反胃。' },
+                    { time: '09:00 - 11:00', title: '【已付費】浮潛體驗', tag: 'paid', note: '共 3 人（已另購 3 個全新咬嘴）。冬季水質極佳！' },
+                    { time: '11:00 - 12:30', title: '回民宿沖洗 + 快速外帶午餐', tag: 'food', note: '只有 1.5 小時，避開排隊名店，買回民宿邊吹頭髮邊吃。' },
+                    { time: '13:00 - 14:30', title: '【已付費】潮間帶生態導覽', tag: 'paid', note: '共 3 人。近距離觀察海星、海膽與陽燧足。' },
+                    { time: '14:30 - 15:00', title: '短暫轉場休息、補水', tag: 'normal', note: '喝水與補充小零食，準備下一場活動。' },
+                    { time: '15:00 - 17:00', title: '【已付費】電動衝浪板體驗', tag: 'paid', note: '1 人 1 板 × 3 人。' },
+                    { time: '17:00 - 18:30', title: '回民宿徹底盥洗、換保暖衣物', tag: 'normal', note: '玩完三場水務必徹底吹乾頭髮與保暖。' },
+                    { time: '18:30 - 19:45', title: '晚餐自理', tag: 'food', note: '建議吃熱湯、熱炒或火鍋補充熱量。' },
+                    { time: '20:00 - 21:30', title: '【已付費】夜間生態導覽', tag: 'paid', note: '共 3 人。探訪陸蟹、竹節蟲與星空夜景。' },
+                    { time: '21:30 -', title: '回民宿放鬆睡覺', tag: 'normal', note: '充實的一天結束，好好休息！' }
+                ]
+            },
+            day3: {
+                summary: 'Day 3（12/27）：早餐退房後約有 2 小時自由時間，精選順路景點＋買伴手禮，11:30 準時搭船返程。',
+                items: [
+                    { time: '07:30 - 08:30', title: '【含餐】洪媽媽早餐券、整理行李退房', tag: 'included', note: '退房後行李可暫放民宿。' },
+                    { time: '08:30 - 10:15', title: '上午輕旅行二選一', tag: 'normal', note: 'A：厚石魚澳／紅番石／落日亭\nB：山豬溝／烏鬼洞' },
+                    { time: '10:15 - 10:50', title: '伴手禮最後採買、回民宿拿行李', tag: 'normal', note: '採買手工麻花捲、鬼頭刀魚乾等。' },
+                    { time: '10:50 - 11:30', title: '還車 + 鹽埔線港口報到排隊', tag: 'transport', note: '預計搭乘 11:30 船班返回鹽埔。' },
+                    { time: '11:50 -', title: '抵鹽埔漁港搭遊覽車北返', tag: 'transport', note: '午餐休息站自理，預計 19:00 - 20:00 回到各站。' }
+                ]
+            }
+        };
+
+        // --- 預設打包清單資料 ---
+        const DEFAULT_CHECKLIST = [
+            { id: 'c1', category: '下水與保暖', text: '2 套以上泳衣 / 換洗下水衣物', done: false, custom: false },
+            { id: 'c2', category: '下水與保暖', text: '水母衣（物理防曬、保護海洋）', done: false, custom: false },
+            { id: 'c3', category: '下水與保暖', text: '防風外套（早晚與騎車必備）', done: false, custom: false },
+            { id: 'c4', category: '下水與保暖', text: '大浴巾 / 連帽毛巾衣（上岸保暖）', done: false, custom: false },
+            { id: 'c5', category: '下水與保暖', text: '膠鞋或包趾防滑涼鞋（潮間帶用）', done: false, custom: false },
+            { id: 'c6', category: '證件與金錢', text: '現金（百元鈔與零錢，多數店家只收現）', done: false, custom: false },
+            { id: 'c7', category: '證件與金錢', text: '身分證 / 健保卡 / 機車駕照（租車必備）', done: false, custom: false },
+            { id: 'c8', category: '個人用品', text: '暈船藥（開船前 30 分鐘服用）', done: false, custom: false },
+            { id: 'c9', category: '親子/行車提醒', text: '頸枕與小毯子（凌晨 04:20 搭車用）', done: false, custom: false },
+            { id: 'c10', category: '親子/行車提醒', text: '兒童安全帽確認', done: false, custom: false }
+        ];
+
+        const STORAGE_KEY = 'xiaoliuqiu_2026_checklist_v1';
+        let checklistState = loadChecklist();
+        let currentDay = 'day1';
+
+        function loadChecklist() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                console.warn('localStorage 讀取失敗', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+        }
+
+        function saveChecklist() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistState));
+            } catch (e) {
+                console.warn('localStorage 儲存失敗', e);
+            }
+        }
+
+        // --- 標籤樣式 ---
+        function getBadgeHtml(tag) {
+            switch (tag) {
+                case 'paid': return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-ocean-100 text-ocean-800">已付費</span>';
+                case 'included': return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">含餐／招待</span>';
+                case 'food': return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">自理餐食</span>';
+                case 'transport': return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">交通船班</span>';
+                default: return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">行程</span>';
+            }
+        }
+
+        // --- 渲染行程表 ---
+        function renderItinerary() {
+            const data = ITINERARY_DATA[currentDay];
+            document.getElementById('daySummaryText').textContent = data.summary;
+            const list = document.getElementById('itineraryList');
+            list.innerHTML = data.items.map(item => `
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex gap-3 hover:border-ocean-300 transition">
+                    <div class="flex flex-col items-center pt-1">
+                        <span class="w-3 h-3 rounded-full ${item.tag === 'paid' ? 'bg-ocean-600' : item.tag === 'included' ? 'bg-amber-500' : item.tag === 'transport' ? 'bg-sky-500' : 'bg-slate-300'}"></span>
+                        <span class="w-0.5 flex-1 bg-slate-100 mt-1"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="text-xs font-extrabold text-ocean-700 bg-ocean-50 px-2.5 py-0.5 rounded-lg border border-ocean-100">${escapeHtml(item.time)}</span>
+                            ${getBadgeHtml(item.tag)}
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base">${escapeHtml(item.title)}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed whitespace-pre-line">${escapeHtml(item.note)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 渲染打包清單 ---
+        function renderChecklist() {
+            const total = checklistState.length;
+            const done = checklistState.filter(i => i.done).length;
+            const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+            document.getElementById('progressText').textContent = `已準備 ${done} / ${total} 項（${pct}%）`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            const categories = ['下水與保暖', '證件與金錢', '個人用品', '親子/行車提醒'];
+            const container = document.getElementById('checklistContainer');
+
+            container.innerHTML = categories.map(cat => {
+                const items = checklistState.filter(i => i.category === cat);
+                if (items.length === 0) return '';
+                return `
+                    <div class="p-3 sm:p-4">
+                        <h3 class="text-xs font-extrabold text-ocean-700 tracking-wide uppercase mb-2 px-1">${escapeHtml(cat)}</h3>
+                        <div class="space-y-1.5">
+                            ${items.map(item => `
+                                <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition border border-transparent hover:border-slate-100">
+                                    <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
+                                        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="w-5 h-5 rounded-md border-slate-300 text-ocean-600 focus:ring-ocean-500 cursor-pointer">
+                                        <span class="text-sm sm:text-base ${item.done ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${escapeHtml(item.text)}</span>
+                                    </label>
+                                    ${item.custom ? `
+                                        <button onclick="deleteCustomItem('${item.id}')" class="p-1.5 text-slate-300 hover:text-rose-500 rounded-lg transition" title="刪除自訂項目">
+                                            <i data-lucide="x" class="w-4 h-4"></i>
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // --- 互動事件 ---
+        window.selectDay = (day) => {
+            currentDay = day;
+            document.querySelectorAll('.day-pill').forEach(btn => {
+                if (btn.dataset.day === day) {
+                    btn.className = 'day-pill flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-ocean-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'day-pill flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap text-slate-600 hover:text-ocean-700';
+                }
+            });
+            renderItinerary();
+        };
+
+        window.toggleCheck = (id) => {
+            const item = checklistState.find(i => i.id === id);
+            if (item) {
+                item.done = !item.done;
+                saveChecklist();
+                renderChecklist();
+            }
+        };
+
+        window.addCustomItem = (e) => {
+            e.preventDefault();
+            const input = document.getElementById('newItemText');
+            const category = document.getElementById('newItemCategory').value;
+            const text = input.value.trim();
+            if (!text) return;
+            checklistState.push({
+                id: 'custom-' + Date.now(),
+                category,
+                text,
+                done: false,
+                custom: true
+            });
+            input.value = '';
+            saveChecklist();
+            renderChecklist();
+            showToast('已新增自訂項目');
+        };
+
+        window.deleteCustomItem = (id) => {
+            checklistState = checklistState.filter(i => i.id !== id);
+            saveChecklist();
+            renderChecklist();
+            showToast('已刪除項目');
+        };
+
+        window.openResetModal = () => {
+            const el = document.getElementById('resetModal');
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        };
+
+        window.closeResetModal = () => {
+            const el = document.getElementById('resetModal');
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        };
+
+        window.confirmResetChecklist = () => {
+            checklistState.forEach(i => i.done = false);
+            saveChecklist();
+            renderChecklist();
+            closeResetModal();
+            showToast('已重設所有勾選狀態');
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2000);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // --- 分頁切換 ---
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+                document.getElementById(`tab-${target}`).classList.remove('hidden');
+            });
+        });
+
+        // --- 初始化 ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderItinerary();
+            renderChecklist();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
