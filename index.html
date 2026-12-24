@@ -118,6 +118,19 @@
             font-size: 13px;
             line-height: 1;
         }
+        #island-wx .island-day {display:grid;grid-template-columns:1.2fr 1.2fr 1fr .65fr;align-items:center;gap:4px;padding:10px 6px;border-top:1px solid #e2e8f0;font-size:14px;color:#334155;font-variant-numeric:tabular-nums}
+        #island-wx .island-trip {background:#f0fdfa}
+        #island-wx small {display:block;color:#0f766e;font-weight:bold}
+        #island-wx .island-day span:nth-child(3) {font-weight:600;text-align:right}
+        #island-wx .island-day span:last-child {color:#0369a1;text-align:right;font-weight:bold}
+        @media(max-width:480px){
+            #island-wx .island-day {font-size:12px;padding:9px 2px;grid-template-columns:1fr 1fr auto auto;gap:6px}
+        }
+        @media(max-width:370px){
+            #island-wx .island-day {grid-template-columns:1fr 1fr}
+            #island-wx .island-day span:nth-child(2){text-align:right}
+            #island-wx .island-day span:nth-child(3){text-align:left}
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -184,8 +197,11 @@
                 <button data-tab="food" class="tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
                     <i data-lucide="utensils" class="w-4 h-4"></i> 三餐自理推薦
                 </button>
+                <button data-tab="weather" class="tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+                    <i data-lucide="cloud-sun" class="w-4 h-4"></i> 氣候
+                </button>
                 <button data-tab="checklist" class="tab-btn flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
-                    <i data-lucide="check-square" class="w-4 h-4"></i> 氣候與打包
+                    <i data-lucide="check-square" class="w-4 h-4"></i> 打包
                 </button>
             </div>
         </div>
@@ -415,8 +431,8 @@
             </div>
         </section>
 
-        <!-- 分頁 4：氣候與打包清單 -->
-        <section id="tab-checklist" class="tab-panel hidden animate-fade-in space-y-5">
+        <!-- 氣候 -->
+        <section id="tab-weather" class="tab-panel hidden animate-fade-in space-y-5">
             <!-- 氣候卡片 -->
             <div class="bg-gradient-to-br from-sky-50 via-ocean-50 to-sand-50 rounded-3xl p-5 border border-ocean-200/70 shadow-sm">
                 <div class="flex items-center justify-between mb-2">
@@ -439,6 +455,59 @@
                 </p>
             </div>
 
+            <article class="rounded-3xl border border-sky-200 bg-white shadow-sm overflow-hidden" aria-labelledby="north-heading">
+                <div class="bg-sky-50 p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 id="north-heading" class="text-sky-900 font-bold">大台北往返天氣</h2>
+                        <select id="north-place" aria-label="預報地點" class="bg-white text-sm rounded-xl border border-sky-200 px-2 py-2 text-sky-900">
+                            <option value="25.033,121.5654">台北市區</option>
+                            <option value="25.030,121.472" selected>板橋江子翠</option>
+                            <option value="25.055,121.432">泰山</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mt-2">
+                        <strong id="north-now" class="text-sky-900"></strong>
+                        <button id="north-refresh" type="button" class="text-sm text-sky-800 py-2 px-3 rounded-full bg-white disabled:opacity-50">↻ 更新</button>
+                    </div>
+                    <div id="north-status" class="text-xs text-sky-900" role="status"></div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-5 p-4 text-sm text-slate-700">
+                    <div>
+                        <h3 class="font-bold text-sky-900">12/25（五）清晨出發</h3>
+                        <p class="text-xs mb-2 mt-1">03:45 泰山共乘 · 04:20 板橋發車</p>
+                        <div id="north-out"></div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sky-900">12/27（日）晚間返家</h3>
+                        <p class="text-xs mb-2 mt-1">預計 19:00～20:00 抵達各站</p>
+                        <div id="north-back"></div>
+                    </div>
+                </div>
+                <p class="px-4 pb-4 text-xs text-slate-500">氣溫與體感採時段起點，降雨機率涵蓋該小時。<br>台灣時間 · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" class="underline">Open-Meteo</a></p>
+            </article>
+            <article id="island-wx" aria-labelledby="wx-title" class="rounded-3xl border border-ocean-200 shadow-sm overflow-hidden bg-white">
+                <div class="bg-gradient-to-br from-ocean-900 to-ocean-700 text-white p-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="wx-title" class="font-bold">小琉球即時氣象</h2>
+                        <button id="wx-refresh" type="button" class="rounded-full border border-white/50 text-sm px-3 py-2 hover:bg-white/10 disabled:opacity-60">↻ 更新</button>
+                    </div>
+                    <div id="wx-now" class="text-2xl font-bold mt-2"></div>
+                    <div id="wx-time" class="text-xs mt-2 text-ocean-100"></div>
+                    <div id="wx-status" role="status" class="text-sm"></div>
+                </div>
+                <div class="p-4">
+                    <div class="flex flex-wrap gap-1 justify-between items-center mb-2">
+                        <h3 class="font-bold text-ocean-900">七日預報</h3>
+                        <span class="text-xs text-slate-600">低溫 ～ 高溫（°C）｜最高降雨機率</span>
+                    </div>
+                    <div id="wx-days"></div>
+                    <div class="text-xs mt-3 text-slate-500">台灣時間 · 氣象資料來自 <a class="underline text-ocean-700" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 打包 -->
+        <section id="tab-checklist" class="tab-panel hidden animate-fade-in space-y-5">
             <!-- 打包清單進度與操作卡片 -->
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="p-4 sm:p-5 border-b border-slate-100 space-y-3">
@@ -1198,6 +1267,155 @@
             renderChecklist();
             if (window.lucide) lucide.createIcons();
         });
+    </script>
+    <script>
+    (() => {
+        const el = id => document.getElementById('wx-' + id);
+        const panel = document.getElementById('tab-weather');
+        const endpoint = 'https://api.open-meteo.com/v1/forecast?latitude=22.34&longitude=120.37&timezone=Asia%2FTaipei&forecast_days=7&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max';
+        function sky(code, night=false) {
+            if (code === 0) return night ? '🌙 晴朗' : '☀️ 晴朗';
+            if (code === 1) return night ? '🌙 少雲' : '🌤️ 晴時多雲';
+            if (code === 2) return night ? '☁️ 多雲' : '⛅ 多雲';
+            if (code === 3) return '☁️ 陰天';
+            if ([45,48].includes(code)) return '🌫️ 有霧';
+            if ([51,53,55,56,57].includes(code)) return '🌧️ 毛毛雨';
+            if ([61,63,65,66,67].includes(code)) return '🌧️ ' + (code===65?'大雨':code===61?'小雨':'有雨');
+            if ([71,73,75,77,85,86].includes(code)) return '🌨️ 降雪';
+            if ([80,81,82].includes(code)) return '🌦️ 陣雨';
+            if ([95,96,99].includes(code)) return '⛈️ 雷雨';
+            return '—';
+        }
+        const value = (n,unit='°') => Number.isFinite(n) ? Math.round(n)+unit : '—';
+        let last = 0;
+        async function update(force=false) {
+            if (panel.hidden || panel.classList.contains('hidden') || document.hidden ||
+                el('refresh').disabled || (!force && Date.now()-last < 900000)) return;
+            el('refresh').disabled = true;
+            el('status').textContent = '正在取得氣象資料…';
+            const controller = new AbortController();
+            const timer = setTimeout(()=>controller.abort(),12000);
+            try {
+                const response = await fetch(endpoint,{signal:controller.signal,cache:'no-store'});
+                if (!response.ok) throw Error();
+                const {current:c,daily:d} = await response.json();
+                if (!Number.isFinite(c.temperature_2m) || !d.time.length || !c.time) throw Error();
+                const rows = d.time.map((date,i) => {
+                    const row = document.createElement('div');
+                    const trip = ['2026-12-25','2026-12-26','2026-12-27'].indexOf(date);
+                    row.className = 'island-day' + (trip>=0?' island-trip':'');
+                    const day = new Date(date+'T00:00:00Z').getUTCDay();
+                    const label = date.slice(5).replace('-','/') + ' ' + (i===0?'今天':'週'+'日一二三四五六'[day]);
+                    const fields = [label,sky(d.weather_code[i]),value(d.temperature_2m_min[i])+' ～ '+value(d.temperature_2m_max[i]),value(d.precipitation_probability_max[i],'%')];
+                    fields.forEach((field,k)=>{
+                        const cell = document.createElement('span');
+                        cell.textContent = field;
+                        if (k===0 && trip>=0) {
+                            const tag = document.createElement('small');
+                            tag.textContent = 'Day '+(trip+1);
+                            cell.append(tag);
+                        }
+                        row.append(cell);
+                    });
+                    return row;
+                });
+                el('days').replaceChildren(...rows);
+                el('now').textContent = c.temperature_2m.toFixed(1)+'°C　'+sky(c.weather_code,c.is_day===0);
+                el('time').textContent = '資料時間 '+c.time.replace('T',' ');
+                el('status').textContent = '';
+                last = Date.now();
+            } catch {
+                el('status').textContent = last ? '更新失敗，顯示上次資料。' : '暫時無法取得天氣，請確認網路後再試。';
+            } finally {
+                clearTimeout(timer);
+                el('refresh').disabled = false;
+                el('refresh').textContent = last ? '↻ 更新' : '↻ 重試';
+            }
+        }
+        // 大台北逐時預報，獨立更新以免影響離島資料。
+        const north = id => document.getElementById('north-'+id);
+        let northLast = 0, pending;
+        function showHours(h,date,start,end) {
+            const table = document.createElement('table');
+            table.className = 'w-full text-xs text-center tabular-nums';
+            const head = table.createTHead().insertRow();
+            for (const label of ['時段','氣溫','體感','降雨機率']) {
+                const th = document.createElement('th');
+                th.className = 'py-2 text-slate-500';
+                th.textContent = label;
+                head.append(th);
+            }
+            const body = table.createTBody();
+            const stamp = hour => String(hour).padStart(2,'0')+':00';
+            for (let hour=start;hour<end;hour++) {
+                const i=h.time.indexOf(date+'T'+stamp(hour));
+                if (i<0) continue;
+                const next=h.time.indexOf(date+'T'+stamp(hour+1));
+                const row=body.insertRow();
+                row.className = 'border-t border-slate-100 '+([3,4,19].includes(hour)?'bg-sky-50 font-bold':'');
+                const cells=[stamp(hour)+'–'+stamp(hour+1), value(h.temperature_2m[i],'°C'),
+                    value(h.apparent_temperature[i],'°C'), value(h.precipitation_probability[next],'%')];
+                cells.forEach((v,k)=>{
+                    const td=row.insertCell();
+                    td.className=k===3?'py-3 text-sky-700':'py-3';
+                    td.textContent=v;
+                });
+            }
+            return body.rows.length ? table : '此日期已過或尚未進入預報範圍。';
+        }
+        async function updateNorth(force=false) {
+            if (panel.hidden || panel.classList.contains('hidden') || document.hidden ||
+                (!force && (pending || Date.now()-northLast<900000))) return;
+            if (pending) pending.abort();
+            const request = pending = new AbortController();
+            const timer=setTimeout(()=>request.abort(),12000);
+            const [lat,lon]=north('place').value.split(',');
+            north('refresh').disabled=true;
+            north('status').textContent='正在取得往返天氣…';
+            try {
+                const url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
+                    '&timezone=Asia%2FTaipei&forecast_days=7&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,apparent_temperature,precipitation_probability';
+                const result=await fetch(url,{signal:request.signal,cache:'no-store'});
+                if (!result.ok) throw Error();
+                const {current:c,hourly:h}=await result.json();
+                if (pending!==request) return;
+                if (!Number.isFinite(c.temperature_2m) || !h.time.length) throw Error();
+                const out=showHours(h,'2026-12-25',3,6);
+                const back=showHours(h,'2026-12-27',18,22);
+                north('now').textContent='現在 '+c.temperature_2m.toFixed(1)+'°C · '+sky(c.weather_code,c.is_day===0);
+                north('out').replaceChildren(out);
+                north('back').replaceChildren(back);
+                north('status').textContent='資料時間 '+c.time.replace('T',' ');
+                northLast=Date.now();
+            } catch {
+                if (pending===request) north('status').textContent=northLast ?
+                    '更新失敗，顯示上次取得的資料（'+new Date(northLast).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+'）。' :
+                    '暫時無法取得往返天氣，請確認網路後重試。';
+            } finally {
+                clearTimeout(timer);
+                if (pending===request) {
+                    pending=null;
+                    north('refresh').disabled=false;
+                    north('refresh').textContent=northLast?'↻ 更新':'↻ 重試';
+                }
+            }
+        }
+        north('place').onchange=()=>{
+            northLast=0;
+            for (const id of ['now','out','back']) north(id).replaceChildren();
+            updateNorth(true);
+        };
+        north('refresh').onclick=()=>updateNorth(true);
+        new MutationObserver(()=>updateNorth()).observe(panel,{attributes:true,attributeFilter:['class','hidden']});
+        document.addEventListener('visibilitychange',()=>updateNorth());
+        setInterval(()=>updateNorth(),900000);
+        updateNorth();
+        el('refresh').onclick = ()=>update(true);
+        new MutationObserver(()=>update()).observe(panel,{attributes:true,attributeFilter:['class','hidden']});
+        document.addEventListener('visibilitychange',()=>update());
+        setInterval(()=>update(),900000);
+        update();
+    })();
     </script>
 </body>
 </html>
